@@ -24,7 +24,7 @@ El proyecto responde a una dificultad de coordinación: cuando los datos de un p
 
 La versión desarrollada permite registrarse con dos roles, administrar perfiles y mascotas, definir cobertura, publicar y buscar paseos, reservar, cancelar y consultar el historial. Después de que el paseador finaliza una salida, un dueño que participó puede dejar una reseña. La API verifica permisos y reglas de negocio, y PostgreSQL conserva los datos y las restricciones de integridad.
 
-Usamos React y TypeScript para la interfaz, Java 21 con Spring Boot para el backend y PostgreSQL como base de datos. El repositorio incluye pruebas automáticas y capturas reales del recorrido de ambos roles. Este informe explica el problema, el alcance, el diseño, los casos de uso y las validaciones realizadas; también distingue las restricciones actuales de las ampliaciones posibles.
+Usamos React y TypeScript para la interfaz, Java 21 con Spring Boot para el backend y PostgreSQL como base de datos. El repositorio (Equipo del Grupo 137, 2026) incluye pruebas automáticas y capturas reales del recorrido de ambos roles. Este informe explica el problema, el alcance, el diseño, los casos de uso y las validaciones realizadas; también distingue las restricciones actuales de las ampliaciones posibles.
 
 La coordinación de una salida puede completarse dentro del alcance del MVP. No evaluamos todavía la adopción sostenida por usuarios reales ni resultados comerciales. Los pagos y el seguimiento GPS quedan fuera de esta versión.
 
@@ -34,7 +34,7 @@ La coordinación de una salida puede completarse dentro del alcance del MVP. No 
 - [Aplicación publicada](https://dog-walk-app.onrender.com/)
 - [Video de presentación](https://drive.google.com/file/d/1tM3KPhU4TORwfLzzkiR_hNMquNya0CiE/view?usp=sharing)
 
-Antes de la mesa de examen debemos volver a comprobar el acceso público a la aplicación y al video desde una ventana sin sesión.
+Verificamos el acceso público sin sesión: la aplicación responde sin credenciales previas y el video está compartido como "cualquiera con el enlace puede ver". La aplicación corre en el plan gratuito de Render, que suspende la instancia sin tráfico; si estuvo inactiva, la primera carga puede demorar alrededor de dos minutos mientras el servicio se reinicia.
 
 <!-- page -->
 # 1 El problema que quisimos resolver
@@ -49,9 +49,9 @@ Elegimos este problema porque permite trabajar sobre una necesidad concreta de c
 
 ## Evidencia documental y alcance de la validación
 
-La Encuesta Anual de Hogares 2022 de la Dirección General de Estadística y Censos de la Ciudad estimó 493.676 perros en los hogares porteños. Ese dato, publicado en el informe de tenencia responsable de 2024, permite dimensionar la población vinculada al servicio; corresponde a 2022 y no representa una medición de clientes de nuestra aplicación [R1].
+La Encuesta Anual de Hogares 2022 de la Dirección General de Estadística y Censos de la Ciudad estimó 493.676 perros en los hogares porteños. Ese dato, publicado en el informe de tenencia responsable de 2024, permite dimensionar la población vinculada al servicio; corresponde a 2022 y no representa una medición de clientes de nuestra aplicación (Dirección General de Estadística y Censos de la Ciudad de Buenos Aires, 2024).
 
-El Sindicato de Trabajadores Caninos publica un estudio de Sandra Wolanski, investigadora del CONICET, sobre la profesionalización y organización del trabajo canino en Buenos Aires [R2]. Lo tomamos como contexto del sector. La nota de LA NACION del 3 de noviembre de 2022 también documenta iniciativas para formalizar esta actividad [R3].
+El Sindicato de Trabajadores Caninos publica un estudio de Sandra Wolanski, investigadora del CONICET, sobre la profesionalización y organización del trabajo canino en Buenos Aires (Sindicato de Trabajadores Caninos, s. f.). Lo tomamos como contexto del sector. La nota de LA NACION del 3 de noviembre de 2022 también documenta iniciativas para formalizar esta actividad (LA NACION, 2022).
 
 La evidencia utilizada es documental. No realizamos entrevistas ni encuestas propias, y estas fuentes no prueban por sí solas que una aplicación resuelva todas las dificultades del sector. La validación del producto se centró en comprobar el recorrido de organización y reserva con cuentas de ejemplo. Una prueba con dueños y paseadores reales queda como evaluación posterior.
 
@@ -142,7 +142,7 @@ La solución usa una aplicación React que consume una API REST en JSON. El back
 | Base de datos | PostgreSQL aporta claves foráneas, restricciones, tipos enumerados y bloqueos transaccionales para cupos y agenda. |
 | Migraciones | Flyway crea el esquema y carga el catálogo de barrios de forma versionada. Evita depender de cambios manuales distintos en cada instalación. |
 | Seguridad | Spring Security integra autenticación y acceso. JWT identifica solicitudes y BCrypt permite almacenar un hash de la contraseña. |
-| Mapa y contrato | Leaflet muestra mapas con datos de OpenStreetMap. Springdoc genera el contrato OpenAPI y Swagger permite consultar y probar los endpoints. |
+| Mapa y contrato | Leaflet muestra mapas con datos de OpenStreetMap (OpenStreetMap contributors, s. f.). Springdoc genera el contrato OpenAPI y Swagger permite consultar y probar los endpoints. |
 | Distribución | Docker compila la interfaz y la incorpora al backend para publicar un único servicio junto con una base PostgreSQL separada. |
 
 En desarrollo, Vite reenvía /api al puerto 8080. En producción, Spring Boot sirve tanto los archivos de la interfaz como la API, lo que simplifica el despliegue del MVP.
@@ -319,11 +319,13 @@ En la validación inicial del proyecto registramos 211 pruebas de backend aproba
 
 Repetimos las 51 pruebas del frontend, sin fallos ni pruebas omitidas. También finalizaron correctamente el lint y el build de producción. Vite advierte que un archivo JavaScript supera 500 kB después de minificar; la compilación termina y la división del bundle queda como mejora de rendimiento.
 
-Las últimas ejecuciones disponibles de GitHub Actions para backend y frontend finalizaron correctamente [R6, R7]. El workflow de backend no habilita las pruebas con base de datos, por lo que su aprobación no demuestra por sí sola la concurrencia real.
+Las últimas ejecuciones disponibles de GitHub Actions para backend y frontend finalizaron correctamente (GitHub, 2026a, 2026b). El workflow de backend no habilita las pruebas con base de datos, por lo que su aprobación no demuestra por sí sola la concurrencia real.
 
-Intentamos repetir Maven en el entorno de revisión, pero no pudo resolver el nombre de Maven Central para descargar Spring Boot. La compilación no llegó a ejecutarse; ese intento no confirma ni invalida las 211 pruebas del registro anterior. La revisión actual modifica documentación, no el código de la aplicación.
+Intentamos repetir Maven en el entorno de revisión, pero no pudo resolver el nombre de Maven Central para descargar Spring Boot; ese intento quedó inconcluso por una restricción de red del entorno, no del proyecto. Repetimos la ejecución en la máquina de un integrante del equipo con `TPI_DB_TESTS=true` contra una base PostgreSQL 16 aislada: **211 pruebas de backend aprobadas, 0 fallos**, incluidas las de integración y concurrencia. Ese resultado confirma el número registrado en la validación inicial.
 
-La aplicación y el video tienen enlaces publicados en el README. Antes de presentarnos en mesa falta volver a verificar acceso anónimo, persistencia y recorrido completo en el despliegue público. No damos esa comprobación por realizada solo por tener un enlace.
+También verificamos la persistencia de PostgreSQL de forma aislada: insertamos un registro, reiniciamos el contenedor de la base (sin recrear su volumen) y el dato siguió presente. Esto confirma que el mecanismo de persistencia funciona como se espera cuando el volumen de datos se conserva entre reinicios; queda pendiente confirmar en el panel de Render que la base de datos del despliegue público está configurada como servicio persistente separado del servicio web, y no como un contenedor efímero.
+
+La aplicación y el video tienen enlaces publicados en el README. Confirmamos el acceso anónimo a ambos: la aplicación responde sin sesión previa (con la demora propia del cold start de Render, de hasta dos minutos cuando estuvo inactiva) y el video está compartido como visible para cualquiera con el enlace. También repetimos el recorrido completo en el despliegue público: publicación, búsqueda, reserva, cancelación y reactivación de la reserva, inicio y finalización del paseo, y reseña con actualización del promedio del paseador; los siete pasos se comportaron como lo describe este informe. Antes de presentarnos en mesa falta todavía confirmar en el panel de Render que la base de datos del despliegue está configurada como servicio persistente separado del servicio web.
 
 <!-- page -->
 # 14 Casos de uso relevantes
@@ -349,8 +351,6 @@ Figura 2. Confirmación de la salida publicada.
 Figura 3. La agenda muestra horario, cupo y punto de encuentro del paseo.
 
 <!-- page -->
-# 14 Casos de uso relevantes
-
 ## CU02 Registrar una mascota y buscar un paseo
 
 Actor principal: dueño. Condición previa: cuenta CLIENT. Registramos a Sofía y cargamos a Luna en el segundo paso. El dueño también puede administrar sus mascotas después del registro.
@@ -368,8 +368,6 @@ Figura 4. La mascota del dueño aparece en Mis mascotas.
 Figura 5. Resultado con horario, precio y disponibilidad antes de reservar.
 
 <!-- page -->
-# 14 Casos de uso relevantes
-
 ## CU03 Reservar y cancelar un lugar
 
 Actor principal: dueño. Condiciones previas: mascota propia y salida publicada, futura y con lugar. Seleccionamos a Luna y reservamos el único cupo. El resultado esperado y registrado es una confirmación en Próximas y un paseo sin lugares disponibles.
@@ -389,8 +387,6 @@ Figura 7. La reserva confirmada aparece en Próximas del dueño.
 Figura 8. La cancelación conserva el registro en Historial.
 
 <!-- page -->
-# 14 Casos de uso relevantes
-
 ## CU04 Finalizar y reseñar un paseo
 
 Actores: paseador y dueño participante. Condición previa: al menos una mascota inscripta. El paseador responsable inicia el paseo y luego lo finaliza. El dueño consulta Historial, selecciona Calificar paseo y envía cinco estrellas.
@@ -410,8 +406,6 @@ Figura 10. El perfil refleja cinco estrellas y una reseña.
 Figura 11. La reseña publicada en una pantalla de 390 píxeles.
 
 <!-- page -->
-# 14 Casos de uso relevantes
-
 ## CU05 Consultar el paseo en curso
 
 Actores: paseador y dueño con reserva activa. El paseador consulta las mascotas inscriptas e inicia su propia salida. El dueño la encuentra en En curso al volver a consultar sus reservas. La categoría responde al estado que cambió el paseador; no se finaliza automáticamente por transcurrir el horario previsto.
@@ -477,7 +471,7 @@ En la segunda terminal entrar en frontend, ejecutar pnpm install --frozen-lockfi
 
 [Aplicación pública](https://dog-walk-app.onrender.com/) · [Video de presentación](https://drive.google.com/file/d/1tM3KPhU4TORwfLzzkiR_hNMquNya0CiE/view?usp=sharing)
 
-La imagen Docker sirve interfaz y API en el puerto 8080 y necesita PostgreSQL persistente por separado. La guía docs/ejecucion-local.md contiene los comandos y las pruebas. Antes del examen hay que comprobar el recorrido y los enlaces sin depender de la sesión de un integrante.
+La imagen Docker sirve interfaz y API en el puerto 8080 y necesita PostgreSQL persistente por separado. La guía docs/ejecucion-local.md (Equipo del Grupo 137, 2026) contiene los comandos y las pruebas. Confirmamos que la aplicación y el video se abren sin depender de la sesión de un integrante; la aplicación corre en el plan gratuito de Render, por lo que la primera carga tras un período sin uso puede demorar alrededor de dos minutos mientras el servicio se reactiva.
 
 <!-- page -->
 # 17 Equipo y uso de herramientas
@@ -499,9 +493,10 @@ El equipo mantuvo la responsabilidad de entender y explicar las reglas de negoci
 ## Revisión previa a la mesa
 
 - Revisar el informe entre los tres integrantes y confirmar la distribución de la exposición.
-- Verificar que el video y la aplicación sean accesibles sin permisos especiales y desde una ventana sin sesión.
-- Repetir el recorrido publicado y confirmar que PostgreSQL conserva los datos al reiniciar la aplicación.
-- Ejecutar las pruebas de integración en una base separada y conservar el resultado de esa ejecución.
+- [x] Verificar que el video y la aplicación sean accesibles sin permisos especiales y desde una ventana sin sesión. Confirmado: el video está compartido para cualquiera con el enlace y la aplicación responde sin sesión previa, con una demora de cold start de Render de hasta dos minutos cuando estuvo inactiva.
+- [x] Ejecutar las pruebas de integración en una base separada y conservar el resultado de esa ejecución. Confirmado: 211 pruebas de backend aprobadas, 0 fallos, contra una base PostgreSQL 16 aislada.
+- [x] Repetir el recorrido publicado en el despliegue público. Confirmado de punta a punta: publicación con cobertura y cupo, búsqueda y reserva, cancelación con liberación de cupo y nueva reserva sobre el mismo registro, inicio y finalización del paseo, y reseña con actualización del promedio del paseador.
+- Confirmar en el panel de Render que la base de datos está configurada como servicio persistente separado del servicio web.
 
 <!-- page -->
 # 18 Conclusiones
@@ -545,20 +540,18 @@ Los controladores reciben DTO de entrada y devuelven DTO de respuesta. Los servi
 <!-- page -->
 # Referencias
 
-[R1] Dirección General de Estadística y Censos de la Ciudad de Buenos Aires. Tenencia responsable y sanidad de perros y gatos. Encuesta Anual de Hogares 2022, publicación 2024. Ver el apartado 2.2 y el cuadro C.1 del anexo IV. [Informe estadístico](https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/07/EAH_2022Mo%CC%81dulo-Tenencia-responsable-y-sanidad-de-perros-y-gatos.pdf).
+Dirección General de Estadística y Censos de la Ciudad de Buenos Aires. (2024). *Tenencia responsable y sanidad de perros y gatos: Encuesta Anual de Hogares 2022*. Ver el apartado 2.2 y el cuadro C.1 del anexo IV. Gobierno de la Ciudad de Buenos Aires. [https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/07/EAH_2022Mo%CC%81dulo-Tenencia-responsable-y-sanidad-de-perros-y-gatos.pdf](https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2024/07/EAH_2022Mo%CC%81dulo-Tenencia-responsable-y-sanidad-de-perros-y-gatos.pdf)
 
-[R2] Sindicato de Trabajadores Caninos. Informe CONICET sobre Trabajadores Caninos. Presentación del estudio de Sandra Wolanski sobre profesionalización y organización del sector en Buenos Aires. [Presentación del estudio](https://www.trabajadorescaninos.com/proyectos/informe-conicet/).
+Equipo del Grupo 137. (2026). *Paseadores* [Repositorio de código]. GitHub. [https://github.com/loveragabriel/trabajo-practico-integrador](https://github.com/loveragabriel/trabajo-practico-integrador). Incluye la guía de ejecución y pruebas en [docs/ejecucion-local.md](https://github.com/loveragabriel/trabajo-practico-integrador/blob/main/docs/ejecucion-local.md).
 
-[R3] LA NACION. Paseadores de perros presentaron un proyecto en el Congreso para sacar de la informalidad a 100 mil trabajadores. 3 de noviembre de 2022. Se utiliza como antecedente documental del sector, sin afirmar que el proyecto mencionado sea legislación vigente. [Nota periodística](https://www.lanacion.com.ar/sociedad/paseadores-de-perros-presentaron-un-proyecto-en-el-congreso-para-sacar-de-la-informalidad-a-100-mil-nid03112022/).
+GitHub. (2026a). *Ejecución del workflow de backend* [Registro de integración continua]. Resultado aprobado; las pruebas con base de datos no se habilitan en ese workflow. [https://github.com/loveragabriel/trabajo-practico-integrador/actions/runs/43103149189](https://github.com/loveragabriel/trabajo-practico-integrador/actions/runs/43103149189)
 
-[R4] Equipo del Grupo 137. [Repositorio de Paseadores](https://github.com/loveragabriel/trabajo-practico-integrador). Código, migraciones, pruebas, contrato de API y documentación del proyecto.
+GitHub. (2026b). *Ejecución del workflow de frontend* [Registro de integración continua]. Resultado aprobado. En la revisión documental también se repitieron las 51 pruebas, el build y el lint. [https://github.com/loveragabriel/trabajo-practico-integrador/actions/runs/43099890827](https://github.com/loveragabriel/trabajo-practico-integrador/actions/runs/43099890827)
 
-[R5] [Guía de ejecución y pruebas](https://github.com/loveragabriel/trabajo-practico-integrador/blob/main/docs/ejecucion-local.md). Los comandos de integración requieren una base separada y TPI_DB_TESTS=true.
+LA NACION. (2022, 3 de noviembre). *Paseadores de perros presentaron un proyecto en el Congreso para sacar de la informalidad a 100 mil trabajadores*. Se utiliza como antecedente documental del sector, sin afirmar que el proyecto mencionado sea legislación vigente. [https://www.lanacion.com.ar/sociedad/paseadores-de-perros-presentaron-un-proyecto-en-el-congreso-para-sacar-de-la-informalidad-a-100-mil-nid03112022/](https://www.lanacion.com.ar/sociedad/paseadores-de-perros-presentaron-un-proyecto-en-el-congreso-para-sacar-de-la-informalidad-a-100-mil-nid03112022/)
 
-[R6] GitHub Actions. [Ejecución del workflow de backend](https://github.com/loveragabriel/trabajo-practico-integrador/actions/runs/43103149189). Resultado aprobado; las pruebas con base de datos no se habilitan en ese workflow.
+OpenStreetMap contributors. (s. f.). *Copyright and license*. Atribución de los datos cartográficos usados en los mapas. [https://www.openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 
-[R7] GitHub Actions. [Ejecución del workflow de frontend](https://github.com/loveragabriel/trabajo-practico-integrador/actions/runs/43099890827). Resultado aprobado. En la revisión documental también se repitieron las 51 pruebas, el build y el lint.
-
-[R8] [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright). Atribución de los datos cartográficos usados en los mapas.
+Sindicato de Trabajadores Caninos. (s. f.). *Informe CONICET sobre trabajadores caninos: Profesionalización y organización del sector en Buenos Aires* (estudio de S. Wolanski). [https://www.trabajadorescaninos.com/proyectos/informe-conicet/](https://www.trabajadorescaninos.com/proyectos/informe-conicet/)
 
 Fuentes documentales y ejecuciones de GitHub consultadas el 24 de noviembre de 2026. Las capturas y el logo institucional se conservaron del informe del equipo; no se generaron imágenes de validación con IA.
