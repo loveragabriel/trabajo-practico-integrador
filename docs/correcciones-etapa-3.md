@@ -27,5 +27,5 @@ El [informe actualizado en PDF](Informe_Final_Proyecto.pdf) es el documento para
 | Explicar las tecnologías | La sección 5 reúne el stack y justifica qué responsabilidad cumple cada componente. La sección 11 muestra cómo intervienen en una solicitud. |
 | Presentar el stack de forma fácil de encontrar | La tabla de la sección 5 distingue interfaz, API, persistencia, base de datos, migraciones, seguridad, mapas y distribución. |
 | Ampliar la descripción de pruebas | Las secciones 12 y 13 explican niveles, motivos y límites de las pruebas, incluido por qué se revisó el ancho de 390 píxeles y qué verifican las solicitudes concurrentes. |
-| Documentar el uso de IA | La sección 17 describe el apoyo de Stitch, ChatGPT y Codex, y deja la responsabilidad de las decisiones y validaciones en el equipo. Esa declaración no agrega autores o coautores a los commits. |
+| Documentar el uso de IA | La sección 17 describe el apoyo de Stitch, ChatGPT y Codex, y deja la responsabilidad de las decisiones y validaciones en el equipo. |
 | Mejorar la presentación | Reordenamos títulos y espacios, separamos reglas e integridad en listas y mantuvimos las leyendas de figuras en negro con un tamaño menor al del cuerpo. El índice de Word y PDF permite navegar a las secciones. |
