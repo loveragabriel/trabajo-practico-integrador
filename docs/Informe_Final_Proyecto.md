@@ -315,17 +315,20 @@ En la validación inicial del proyecto registramos 211 pruebas de backend aproba
 | Permisos y estados | Se verificaron titularidad, transiciones y rechazo de inscripciones al llegar la hora de inicio. |
 | Finalización y reseña | Un dueño participante pudo calificar una salida finalizada y se actualizó la calificación del paseador. |
 
-## Revisión del 24 de noviembre de 2026
+## Revisiones de noviembre de 2026
 
 Repetimos las 51 pruebas del frontend, sin fallos ni pruebas omitidas. También finalizaron correctamente el lint y el build de producción. Vite advierte que un archivo JavaScript supera 500 kB después de minificar; la compilación termina y la división del bundle queda como mejora de rendimiento.
 
 Las últimas ejecuciones disponibles de GitHub Actions para backend y frontend finalizaron correctamente (GitHub, 2026a, 2026b). El workflow de backend no habilita las pruebas con base de datos, por lo que su aprobación no demuestra por sí sola la concurrencia real.
 
-Intentamos repetir Maven en el entorno de revisión, pero no pudo resolver el nombre de Maven Central para descargar Spring Boot; ese intento quedó inconcluso por una restricción de red del entorno, no del proyecto. Repetimos la ejecución en la máquina de un integrante del equipo con `TPI_DB_TESTS=true` contra una base PostgreSQL 16 aislada: **211 pruebas de backend aprobadas, 0 fallos**, incluidas las de integración y concurrencia. Ese resultado confirma el número registrado en la validación inicial.
+<!-- page -->
+## Validación de integración y despliegue
+
+El primer intento de Maven quedó inconcluso por la conexión con Maven Central. Después, un integrante del equipo ejecutó las pruebas con TPI_DB_TESTS=true en una base PostgreSQL 16 aislada: 211 pruebas de backend aprobadas, sin fallos, incluidas las de integración y concurrencia. Este resultado corresponde a la verificación posterior del equipo.
 
 También verificamos la persistencia de PostgreSQL de forma aislada: insertamos un registro, reiniciamos el contenedor de la base (sin recrear su volumen) y el dato siguió presente. Confirmamos además en el panel de Render que la base de datos del despliegue público está configurada como servicio persistente separado del servicio web, y no como un contenedor efímero.
 
-La aplicación y el video tienen enlaces publicados en el README. Confirmamos el acceso anónimo a ambos: la aplicación responde sin sesión previa (con la demora propia del cold start de Render, de hasta dos minutos cuando estuvo inactiva) y el video está compartido como visible para cualquiera con el enlace. También repetimos el recorrido completo en el despliegue público: publicación, búsqueda, reserva, cancelación y reactivación de la reserva, inicio y finalización del paseo, y reseña con actualización del promedio del paseador; los siete pasos se comportaron como lo describe este informe. También confirmamos que la base de datos del despliegue está configurada como servicio persistente separado del servicio web.
+La aplicación y el video tienen enlaces publicados en el README. El equipo confirmó el acceso sin sesión y repitió el recorrido completo en el despliegue público: publicación, búsqueda, reserva, cancelación y reactivación, inicio y finalización del paseo, y reseña con actualización del promedio. El recorrido se comportó como se describe en este informe. La primera carga puede demorar alrededor de dos minutos cuando el servicio de Render estuvo inactivo.
 
 <!-- page -->
 # 14 Casos de uso relevantes
