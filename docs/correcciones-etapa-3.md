@@ -1,7 +1,5 @@
 # Revisión de la etapa 3
 
-Revisamos la devolución del 19 de noviembre y ampliamos el informe para que pueda leerse sin depender de las entregas anteriores. Conservamos el formato en negro, el logo de UTN, las capturas reales y el recorrido de ambos roles. El código de la aplicación y su diseño no cambian en esta revisión.
-
 El [informe actualizado en PDF](Informe_Final_Proyecto.pdf) es el documento para la presentación. También dejamos la [versión editable en Word](Informe_Final_Proyecto.docx) y el [contenido consultable desde GitHub](Informe_Final_Proyecto.md). Las referencias a secciones de esta página enlazan a ese contenido.
 
 ## Observaciones de la devolución
@@ -31,34 +29,3 @@ El [informe actualizado en PDF](Informe_Final_Proyecto.pdf) es el documento para
 | Ampliar la descripción de pruebas | Las secciones 12 y 13 explican niveles, motivos y límites de las pruebas, incluido por qué se revisó el ancho de 390 píxeles y qué verifican las solicitudes concurrentes. |
 | Documentar el uso de IA | La sección 17 describe el apoyo de Stitch, ChatGPT y Codex, y deja la responsabilidad de las decisiones y validaciones en el equipo. Esa declaración no agrega autores o coautores a los commits. |
 | Mejorar la presentación | Reordenamos títulos y espacios, separamos reglas e integridad en listas y mantuvimos las leyendas de figuras en negro con un tamaño menor al del cuerpo. El índice de Word y PDF permite navegar a las secciones. |
-
-## Registro de las verificaciones
-
-- El ZIP revisado el 24 de noviembre coincidía con `main`. Trabajamos sobre `docs/correcciones-etapa-3` y el [PR 20](https://github.com/loveragabriel/trabajo-practico-integrador/pull/20) conserva los aportes posteriores de Gabriel.
-- Volvimos a ejecutar las 51 pruebas del frontend: todas aprobadas, sin omisiones. El build y el lint también terminaron correctamente. Vite mantiene una advertencia de tamaño de bundle; no impide compilar y queda como mejora de rendimiento.
-- Consultamos las últimas ejecuciones de [backend](https://github.com/loveragabriel/trabajo-practico-integrador/actions/runs/43103149189) y [frontend](https://github.com/loveragabriel/trabajo-practico-integrador/actions/runs/43099890827) en GitHub Actions: ambas aprobadas. El workflow de backend no ejecuta las pruebas optativas con PostgreSQL.
-- El 24 de noviembre no pudimos repetir Maven por la conexión con Maven Central. En la verificación posterior del equipo, registrada por Gabriel el 28 de noviembre, se ejecutaron las 211 pruebas de backend con `TPI_DB_TESTS=true`, sin fallos, en una base PostgreSQL 16 aislada. El informe conserva ese resultado y la distinción respecto de la validación inicial con PostgreSQL 17.
-- Conservamos las capturas reales de la validación inicial. Gabriel también dejó registrado el recorrido público completo y el acceso sin sesión a la aplicación y al video. Verificó que PostgreSQL conserva un registro tras reiniciar su contenedor sin recrear el volumen y confirmó en el panel de Render que la base del despliegue es un servicio persistente separado.
-- Revisamos el índice, las referencias internas, las imágenes y los enlaces relativos de la documentación. El PDF y el Word contienen los enlaces de aplicación, video y repositorio.
-
-## Antes de presentarnos en mesa
-
-- [x] Corregir portada, jerarquía y referencias del informe.
-- [x] Desarrollar contexto, fuentes, actores, módulos, entidades y decisiones técnicas.
-- [x] Separar reglas actuales, funcionalidades implementadas y ampliaciones posibles.
-- [x] Documentar dificultades técnicas, pruebas y uso de herramientas con IA.
-- [x] Incorporar los enlaces de video y despliegue al informe.
-- [x] Revisar las correcciones documentales y conservar los aportes del equipo en el PR 20.
-- [ ] Completar la lectura conjunta y los ensayos entre los tres integrantes antes de presentarse.
-- [x] Confirmar acceso al video desde una ventana sin sesión o permisos especiales, según la verificación del equipo.
-- [x] Repetir publicación, búsqueda, reserva, cancelación, reactivación, inicio, finalización y reseña desde la aplicación pública, según el registro de Gabriel.
-- [x] Comprobar la persistencia aislada y la configuración del servicio PostgreSQL en el panel de Render.
-- [x] Ejecutar las 211 pruebas de backend con integración en una base separada, según el resultado registrado por el equipo.
-
-La documentación y las verificaciones técnicas responden a la devolución. La aprobación académica, los requisitos administrativos, la revisión del contenido del video y los ensayos se controlan por separado en la [revisión del checklist final](checklist-final.md).
-
-## Revisión del material compartido en diciembre
-
-La carpeta de la tutora contiene un checklist de autoevaluación y material de apoyo sobre datos, módulos e IA. No encontramos allí una nueva devolución específica al Grupo 137. Contrastamos sus ocho bloques con el repositorio y dejamos la [correspondencia y los pendientes](checklist-final.md), sin marcar como aprobadas condiciones académicas o prácticas de exposición que no se verifican desde el código.
-
-En esta revisión volvieron a pasar las 51 pruebas del frontend, el build y el lint. El intento local de Maven volvió a detenerse al resolver Maven Central antes de compilar; no reemplaza ni invalida la ejecución exitosa registrada por Gabriel. También alineamos esta página, el estado de entrega y el README con esos avances, y separamos la validación de integración y despliegue en el informe para que no quede un párrafo suelto al cambiar de página.
